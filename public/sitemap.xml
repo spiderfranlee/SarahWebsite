@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://www.sarahguilmartinlavery.ie/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pub-84dd5a431965456da7d85a0e76ea51a7.r2.dev/Sarah%20Lavery_CHD_9049%20export.jpg</image:loc>
+      <image:title>Sarah Guilmartin Lavery - Irish Lyric Soprano</image:title>
+      <image:caption>Official portrait of Dublin-based Irish lyric soprano Sarah Guilmartin Lavery.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://pub-84dd5a431965456da7d85a0e76ea51a7.r2.dev/Sarah%20Lavery_CHD_8868%20export.jpg</image:loc>
+      <image:title>Sarah Guilmartin Lavery - Biography Portrait</image:title>
+      <image:caption>Portrait of soprano Sarah Guilmartin Lavery for opera, concerts, weddings, funerals, and corporate events in Ireland.</image:caption>
+    </image:image>
+  </url>
+</urlset>

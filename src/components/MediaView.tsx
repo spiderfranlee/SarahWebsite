@@ -307,7 +307,7 @@ export default function MediaView({
               >
                 <img
                   src={photo.url}
-                  alt={photo.title || `Performance photograph ${idx + 1}`}
+                  alt={photo.title ? `Sarah Guilmartin Lavery – ${photo.title}` : `Sarah Guilmartin Lavery performance photograph ${idx + 1}`}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

@@ -35,6 +35,15 @@ export default function App() {
   // Handle section navigation with smooth scrolling and tab switching
   const [activeMediaTab, setActiveMediaTab] = useState<MediaTabType>("all");
 
+  const scrollToElement = (elementId: string) => {
+    const element = document.getElementById(elementId);
+    if (element) {
+      const yOffset = -75; // Header offset
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
   const handleNavigate = (sectionId: string, eventTab?: EventTabType, mediaTab?: MediaTabType) => {
     // Normalize aliases
     const targetId = sectionId === "biography" ? "about" : (sectionId === "events" || sectionId === "schedule") ? "engagements" : sectionId;
@@ -48,18 +57,64 @@ export default function App() {
     }
 
     if (targetId === "home") {
+      window.history.replaceState(null, "", window.location.pathname);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
+    // Keep shareable deep-link hash synchronized with active section/service tab
+    const nextHash =
+      eventTab === "weddings"
+        ? "#weddings"
+        : eventTab === "funeral"
+          ? "#funerals"
+          : eventTab === "corporate"
+            ? "#corporate"
+            : mediaTab === "gallery"
+              ? "#gallery"
+              : `#${targetId}`;
+    window.history.replaceState(null, "", nextHash);
+
     const scrollTargetId = mediaTab === "gallery" ? "gallery" : targetId;
     const element = document.getElementById(scrollTargetId) || document.getElementById(targetId);
     if (element) {
-      const yOffset = -75; // Header offset
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      scrollToElement(element.id);
     }
   };
+
+  // Support direct deep links like /#weddings, /#funerals, /#corporate, /#gallery, /#contact
+  useEffect(() => {
+    const applyHashRoute = () => {
+      const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+      if (!hash) return;
+
+      if (hash === "weddings") {
+        setActiveSection("engagements");
+        setActiveEventTab("weddings");
+        setTimeout(() => scrollToElement("engagements"), 100);
+      } else if (hash === "funerals" || hash === "funeral") {
+        setActiveSection("engagements");
+        setActiveEventTab("funeral");
+        setTimeout(() => scrollToElement("engagements"), 100);
+      } else if (hash === "corporate") {
+        setActiveSection("engagements");
+        setActiveEventTab("corporate");
+        setTimeout(() => scrollToElement("engagements"), 100);
+      } else if (hash === "gallery") {
+        setActiveSection("media");
+        setActiveMediaTab("gallery");
+        setTimeout(() => scrollToElement("gallery"), 100);
+      } else if (["about", "biography", "media", "engagements", "events", "reviews", "contact"].includes(hash)) {
+        const normalized = hash === "biography" ? "about" : hash === "events" ? "engagements" : hash;
+        setActiveSection(normalized);
+        setTimeout(() => scrollToElement(normalized), 100);
+      }
+    };
+
+    applyHashRoute();
+    window.addEventListener("hashchange", applyHashRoute);
+    return () => window.removeEventListener("hashchange", applyHashRoute);
+  }, []);
 
   const handleNavigateToContactWithInquiry = (inquiryType?: string) => {
     if (inquiryType) {

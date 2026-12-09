@@ -22,7 +22,6 @@ export const artistData = {
     facebook: "https://www.facebook.com/profile.php?id=61551493116970",
     instagram: "https://www.instagram.com/sarah_lavery26?stkn=ejRtd3RxbjdxdW5p",
     youtube: "https://www.youtube.com/@SarahGuilmartinLavery-soprano",
-    linkedin: "https://linkedin.com",
   },
   shortBio: "Sarah is an Irish lyric soprano with an international performance career spanning Ireland, Australia and the United States.",
   fullBio: `Sarah is an Irish lyric soprano with an international performance career spanning Ireland, Australia and the United States.

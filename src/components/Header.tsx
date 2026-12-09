@@ -458,7 +458,7 @@ export default function Header({
                   }`}
                 >
                   <Disc size={14} className={isMediaActive && activeMediaTab === "recordings" ? "text-gold-300 shrink-0" : "text-gold-600 shrink-0"} />
-                  <span className="font-medium">Recordings & Aorias</span>
+                  <span className="font-medium">Recordings & Arias</span>
                 </button>
 
                 <button
